@@ -6,7 +6,7 @@ public class MapInputErrorMessageSupplier implements InputErrorMessageSupplier {
     private final Map<InputError, String> errors;
 
     public MapInputErrorMessageSupplier(Map<InputError, String> errors) {
-        this.errors = errors;
+        this.errors = Map.copyOf(errors);
     }
 
     @Override
