@@ -5,6 +5,10 @@ import io.github.tofa2021.io.OutputManager;
 
 import java.util.List;
 
+/**
+ * Interactive console menu loop that renders numbered options and executes user selections.
+ * Automatically appends an exit option as the last item.
+ */
 public final class Menu implements Executable {
     private final InputService inputService;
     private final OutputManager outputManager;

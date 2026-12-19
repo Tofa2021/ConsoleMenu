@@ -12,6 +12,9 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * High-level input reader with validation loops and configurable error messages.
+ */
 public class InputService {
     private final InputManager in;
     private final OutputManager out;
@@ -157,6 +160,13 @@ public class InputService {
         return scanLocalDate(pattern, getErrorMessage(InputError.WRONG_DATE_PATTERN));
     }
 
+    /**
+     * Prompts the user to select an item from the list using a 1-based index.
+     *
+     * @param elements non-empty list of items to choose from
+     * @return the selected element
+     * @throws IllegalStateException if {@code elements} is empty
+     */
     public <T> T select(List<T> elements, String errorMessage) {
         if (elements.isEmpty()) {
             throw new IllegalStateException(errorMessage);
@@ -169,6 +179,12 @@ public class InputService {
         return select(elements, getErrorMessage(InputError.EMPTY_LIST));
     }
 
+    /**
+     * Prompts the user to select an item from the list using a 1-based index.
+     *
+     * @param elements list of items to choose from
+     * @return {@link Optional#empty()} if list is empty and {@link Optional#of(Object)} if list is present
+     */
     public <T> Optional<T> selectOrEmpty(List<T> elements) {
         if (elements.isEmpty()) {
             return Optional.empty();

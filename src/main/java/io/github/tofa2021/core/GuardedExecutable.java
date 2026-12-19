@@ -1,5 +1,10 @@
 package io.github.tofa2021.core;
 
+/**
+ * Decorator that protects an {@link Executable} with a {@link Guard}.
+ * Guarantees that {@link Guard#onExit()} is always called, even if access is denied
+ * or the delegate throws an exception.
+ */
 public final class GuardedExecutable implements Executable {
     private final Guard guard;
     private final Executable delegate;
