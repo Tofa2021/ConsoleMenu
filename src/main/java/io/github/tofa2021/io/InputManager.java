@@ -1,4 +1,4 @@
-package org.example.io;
+package io.github.tofa2021.io;
 
 @FunctionalInterface
 public interface InputManager {

@@ -1,4 +1,4 @@
-package org.example.io.error;
+package io.github.tofa2021.io.error;
 
 @FunctionalInterface
 public interface InputErrorMessageSupplier {

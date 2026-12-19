@@ -1,8 +1,8 @@
-package org.example.io;
+package io.github.tofa2021.io;
 
-import org.example.io.error.EnglishMapInputErrorMessageSupplier;
-import org.example.io.error.InputError;
-import org.example.io.error.InputErrorMessageSupplier;
+import io.github.tofa2021.io.error.EnglishMapInputErrorMessageSupplier;
+import io.github.tofa2021.io.error.InputError;
+import io.github.tofa2021.io.error.InputErrorMessageSupplier;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

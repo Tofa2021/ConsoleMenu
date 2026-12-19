@@ -1,4 +1,4 @@
-package org.example.io;
+package io.github.tofa2021.io;
 
 import java.util.Collection;
 import java.util.List;

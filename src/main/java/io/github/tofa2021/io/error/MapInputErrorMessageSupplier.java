@@ -1,4 +1,4 @@
-package org.example.io.error;
+package io.github.tofa2021.io.error;
 
 import java.util.Map;
 

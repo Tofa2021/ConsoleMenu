@@ -1,7 +1,7 @@
-package org.example.core;
+package io.github.tofa2021.core;
 
-import org.example.io.InputService;
-import org.example.io.OutputManager;
+import io.github.tofa2021.io.InputService;
+import io.github.tofa2021.io.OutputManager;
 
 import java.util.List;
 

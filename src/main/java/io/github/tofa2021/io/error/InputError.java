@@ -1,4 +1,4 @@
-package org.example.io.error;
+package io.github.tofa2021.io.error;
 
 public enum InputError {
     WRONG_DATE_PATTERN,

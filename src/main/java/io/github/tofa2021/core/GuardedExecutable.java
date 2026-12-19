@@ -1,4 +1,4 @@
-package org.example.core;
+package io.github.tofa2021.core;
 
 public final class GuardedExecutable implements Executable {
     private final Guard guard;
