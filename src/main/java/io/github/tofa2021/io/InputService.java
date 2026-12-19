@@ -26,6 +26,18 @@ public class InputService {
         this.errorMessageSupplier = new EnglishMapInputErrorMessageSupplier();
     }
 
+    public InputService() {
+        this.in = new SystemInInputManager();
+        this.out = new SystemOutOutputManager();
+        this.errorMessageSupplier = new EnglishMapInputErrorMessageSupplier();
+    }
+
+    public InputService(InputErrorMessageSupplier errorMessageSupplier) {
+        this.in = new SystemInInputManager();
+        this.out = new SystemOutOutputManager();
+        this.errorMessageSupplier = errorMessageSupplier;
+    }
+
     public InputService(InputManager in, OutputManager out, InputErrorMessageSupplier errorMessageSupplier) {
         this.in = in;
         this.out = out;
