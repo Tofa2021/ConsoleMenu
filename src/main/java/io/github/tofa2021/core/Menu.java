@@ -1,7 +1,7 @@
 package io.github.tofa2021.core;
 
 import io.github.tofa2021.io.InputService;
-import io.github.tofa2021.io.OutputManager;
+import io.github.tofa2021.io.OutputService;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ import java.util.List;
  */
 public final class Menu implements Executable {
     private final InputService inputService;
-    private final OutputManager outputManager;
+    private final OutputService outputService;
     private final String title;
     private final String startMenuText;
     private final List<Executable> executables;
@@ -20,14 +20,14 @@ public final class Menu implements Executable {
 
     public Menu(
             InputService inputService,
-            OutputManager outputManager,
+            OutputService outputService,
             String title,
             String startMenuText,
             List<Executable> executables,
             String exitTitle
     ) {
         this.inputService = inputService;
-        this.outputManager = outputManager;
+        this.outputService = outputService;
         this.title = title;
         this.startMenuText = startMenuText;
         this.executables = List.copyOf(executables);
@@ -44,12 +44,12 @@ public final class Menu implements Executable {
     }
 
     private void showMenu() {
-        outputManager.print(title);
-        outputManager.print(startMenuText);
+        outputService.print(title);
+        outputService.print(startMenuText);
         for (int i = 0; i < executables.size(); i++) {
-            outputManager.print((i + 1) + ") " + executables.get(i).getTitle());
+            outputService.print((i + 1) + ") " + executables.get(i).getTitle());
         }
-        outputManager.print((executables.size() + 1) + ") " + exitExecutable.getTitle());
+        outputService.print((executables.size() + 1) + ") " + exitExecutable.getTitle());
     }
 
     private void selectAction() {

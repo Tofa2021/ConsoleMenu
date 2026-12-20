@@ -1,7 +1,7 @@
 package io.github.tofa2021.core;
 
 import io.github.tofa2021.io.InputService;
-import io.github.tofa2021.io.OutputManager;
+import io.github.tofa2021.io.OutputService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
@@ -21,7 +21,7 @@ class MenuTest {
     private InputService inputService;
 
     @Mock
-    private OutputManager outputManager;
+    private OutputService outputService;
 
     @Mock
     private Executable firstAction;
@@ -33,7 +33,7 @@ class MenuTest {
 
         Menu menu = new Menu(
                 inputService,
-                outputManager,
+                outputService,
                 "Main Menu",
                 "Select an option:",
                 List.of(firstAction),
@@ -44,24 +44,24 @@ class MenuTest {
 
         verify(firstAction, times(1)).execute();
 
-        InOrder inOrder = inOrder(outputManager);
+        InOrder inOrder = inOrder(outputService);
 
-        inOrder.verify(outputManager).print("Main Menu");
-        inOrder.verify(outputManager).print("Select an option:");
-        inOrder.verify(outputManager).print("1) Create User");
-        inOrder.verify(outputManager).print("2) Exit");
+        inOrder.verify(outputService).print("Main Menu");
+        inOrder.verify(outputService).print("Select an option:");
+        inOrder.verify(outputService).print("1) Create User");
+        inOrder.verify(outputService).print("2) Exit");
 
-        inOrder.verify(outputManager).print("Main Menu");
-        inOrder.verify(outputManager).print("Select an option:");
-        inOrder.verify(outputManager).print("1) Create User");
-        inOrder.verify(outputManager).print("2) Exit");
+        inOrder.verify(outputService).print("Main Menu");
+        inOrder.verify(outputService).print("Select an option:");
+        inOrder.verify(outputService).print("1) Create User");
+        inOrder.verify(outputService).print("2) Exit");
         inOrder.verifyNoMoreInteractions();
     }
 
     @Test
     void execute_supportsNestedMenusWithoutClosingParent() {
         List<String> outputs = new ArrayList<>();
-        OutputManager out = outputs::add;
+        OutputService out = new OutputService(outputs::add);
 
         when(inputService.scanRangeInt(1, 2)).thenReturn(1, 2);
         when(inputService.scanRangeInt(1, 1)).thenReturn(1);
@@ -87,18 +87,18 @@ class MenuTest {
         when(inputService.scanRangeInt(1, 2)).thenReturn(2);
 
         List<Executable> mutableList = new ArrayList<>(List.of(firstAction));
-        Menu menu = new Menu(inputService, outputManager, "Title", "Header", mutableList, "Exit");
+        Menu menu = new Menu(inputService, outputService, "Title", "Header", mutableList, "Exit");
 
         mutableList.clear();
         menu.execute();
 
-        verify(outputManager).print("1) Action");
-        verify(outputManager).print("2) Exit");
+        verify(outputService).print("1) Action");
+        verify(outputService).print("2) Exit");
     }
 
     @Test
     void getTitle_returnsMenuTitle() {
-        Menu menu = new Menu(inputService, outputManager, "Settings", "Header", List.of(), "Back");
+        Menu menu = new Menu(inputService, outputService, "Settings", "Header", List.of(), "Back");
 
         assertEquals("Settings", menu.getTitle());
     }

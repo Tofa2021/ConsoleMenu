@@ -2,7 +2,7 @@ package io.github.tofa2021.io;
 
 import java.util.Scanner;
 
-public class SystemInInputManager implements InputManager {
+public final class SystemInInputManager implements InputManager {
     private final Scanner scanner = new Scanner(System.in);
 
     @Override

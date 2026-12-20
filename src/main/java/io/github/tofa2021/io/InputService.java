@@ -49,8 +49,12 @@ public class InputService {
         return errorMessageSupplier.getMessage(inputError);
     }
 
+    public String scan() {
+        return in.scan();
+    }
+
     public String scanTrimmedString() {
-        return in.scan().trim();
+        return scan().trim();
     }
 
     public int scanInt(String errorMessage) {
