@@ -7,6 +7,10 @@ import io.github.tofa2021.core.render.MenuLayout;
 import io.github.tofa2021.core.render.RenderService;
 import io.github.tofa2021.io.InputService;
 
+/**
+ * Start point of console menu.
+ * There is a main cycle for menu.
+ */
 public class MenuController {
     private final InputService inputService;
     private final NodeRouteService nodeRouteService;

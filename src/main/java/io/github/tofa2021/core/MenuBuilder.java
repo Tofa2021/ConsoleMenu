@@ -27,6 +27,11 @@ public final class MenuBuilder {
         return this;
     }
 
+    public MenuBuilder action(Action action) {
+        children.add(new ActionNode(new NodeData(action.getTitle()), action));
+        return this;
+    }
+
     public MenuBuilder submenu(String title, Consumer<MenuBuilder> config) {
         Objects.requireNonNull(config, "config");
         MenuBuilder sub = new MenuBuilder(title);
