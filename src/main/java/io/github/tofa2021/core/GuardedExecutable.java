@@ -26,9 +26,4 @@ public final class GuardedExecutable implements Executable {
             guard.onExit();
         }
     }
-
-    @Override
-    public String getTitle() {
-        return delegate.getTitle();
-    }
 }
